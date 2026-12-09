@@ -1,0 +1,65 @@
+/* ========================================
+   Variant A: Modern minimal
+   Lots of whitespace, big confident type, hairline borders, one blue accent.
+   ======================================== */
+
+html[data-variant="a"] {
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --h1-size: clamp(2.75rem, 1.5rem + 6vw, 5rem);
+  --h1-weight: 700;
+  --h1-tracking: -0.04em;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --max-width: 960px;
+}
+
+/* Role reads as quiet text rather than a coloured label */
+html[data-variant="a"] .role {
+  color: var(--text);
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* Section titles: small caps label followed by a hairline */
+html[data-variant="a"] .section-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+html[data-variant="a"] .section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Flat cards: no resting shadow, border darkens on hover */
+html[data-variant="a"] .card {
+  box-shadow: none;
+}
+
+html[data-variant="a"] .card:hover {
+  border-color: color-mix(in srgb, var(--text) 25%, var(--border));
+  box-shadow: var(--shadow-md);
+}
+
+html[data-variant="a"] .hero-photo img {
+  border-radius: 20px;
+  box-shadow: none;
+  border: 1px solid var(--border);
+}
+
+html[data-variant="a"] .tag {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+html[data-variant="a"] .links a:hover,
+html[data-variant="a"] .links button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}

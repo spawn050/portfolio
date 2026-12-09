@@ -1,203 +1,260 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-variant="a">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Omkar Satam</title>
+    <title>Omkar Satam | Full-Stack Developer</title>
+    <meta name="description" content="Omkar Satam is a full-stack developer building web apps with React, Spring Boot and AWS. See projects, skills and get in touch.">
+    <meta name="theme-color" content="#faf9f5">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Omkar Satam | Full-Stack Developer">
+    <meta property="og:description" content="Full-stack developer building web apps with React, Spring Boot and AWS.">
+    <meta property="og:image" content="./assets/profilePic2.webp">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c96442'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3EOS%3C/text%3E%3C/svg%3E">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css">
+    <!-- All three variant fonts are loaded while we compare variants; trim to the chosen one afterwards. -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/variant-a.css">
+    <link rel="stylesheet" href="styles/variant-b.css">
+    <link rel="stylesheet" href="styles/variant-c.css">
 </head>
 <body>
-    <div class="theme-bar">
-        <button class="mode-toggle" id="mode-toggle" aria-label="Toggle dark mode">
-            <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-            <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-        </button>
-    </div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="container hero">
-        <div class="hero-content">
-            <h1>Omkar Satam</h1>
-            <p class="role">Full-Stack Developer</p>
-            <p class="bio">A software engineer with a passion for building things. Currently, looking for new opportunities.</p>
-            <div class="links">
-                <a href="./assets/OmkarSatamResume.pdf" target="_blank" aria-label="Resume" title="Resume">
-                    <svg class="icon-fill" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M5.523 12.424q.21-.124.459-.238a8 8 0 0 1-.45.606c-.28.337-.498.516-.635.572l-.035.012a.3.3 0 0 1-.026-.044c-.056-.11-.054-.216.04-.36.106-.165.319-.354.647-.548m2.455-1.647q-.178.037-.356.078a21 21 0 0 0 .5-1.05 12 12 0 0 0 .51.858q-.326.048-.654.114m2.525.939a4 4 0 0 1-.435-.41q.344.007.612.054c.317.057.466.147.518.209a.1.1 0 0 1 .026.064.44.44 0 0 1-.06.2.3.3 0 0 1-.094.124.1.1 0 0 1-.069.015c-.09-.003-.258-.066-.498-.256M8.278 6.97c-.04.244-.108.524-.2.829a5 5 0 0 1-.089-.346c-.076-.353-.087-.63-.046-.822.038-.177.11-.248.196-.283a.5.5 0 0 1 .145-.04c.013.03.028.092.032.198q.008.183-.038.465z"/>
-                        <path fill-rule="evenodd" d="M4 0h5.293A1 1 0 0 1 10 .293L13.707 4a1 1 0 0 1 .293.707V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2m5.5 1.5v2a1 1 0 0 0 1 1h2zM4.165 13.668c.09.18.23.343.438.419.207.075.412.04.58-.03.318-.13.635-.436.926-.786.333-.401.683-.927 1.021-1.51a11.7 11.7 0 0 1 1.997-.406c.3.383.61.713.91.95.28.22.603.403.934.417a.86.86 0 0 0 .51-.138c.155-.101.27-.247.354-.416.09-.181.145-.37.138-.563a.84.84 0 0 0-.2-.518c-.226-.27-.596-.4-.96-.465a5.8 5.8 0 0 0-1.335-.05 11 11 0 0 1-.98-1.686c.25-.66.437-1.284.52-1.794.036-.218.055-.426.048-.614a1.24 1.24 0 0 0-.127-.538.7.7 0 0 0-.477-.365c-.202-.043-.41 0-.601.077-.377.15-.576.47-.651.823-.073.34-.04.736.046 1.136.088.406.238.848.43 1.295a20 20 0 0 1-1.062 2.227 7.7 7.7 0 0 0-1.482.645c-.37.22-.699.48-.897.787-.21.326-.275.714-.08 1.103"/>
-                    </svg>
-                    <svg class="icon-stroke" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                        <line x1="16" y1="13" x2="8" y2="13"></line>
-                        <line x1="16" y1="17" x2="8" y2="17"></line>
-                        <polyline points="10 9 9 9 8 9"></polyline>
-                    </svg>
-                </a>
-                <a href="https://www.linkedin.com/in/omkar-satam-957648360/" target="_blank" aria-label="LinkedIn" title="LinkedIn">
-                    <svg class="icon-fill" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
-                    </svg>
-                    <svg class="icon-stroke" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                        <rect x="2" y="9" width="4" height="12"></rect>
-                        <circle cx="4" cy="4" r="2"></circle>
-                    </svg>
-                </a>
-                <a href="https://github.com/spawn050" target="_blank" aria-label="GitHub" title="GitHub">
-                    <svg class="icon-fill" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
-                    </svg>
-                    <svg class="icon-stroke" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                    </svg>
-                </a>
-                <a class="email-copy" target="_blank" aria-label="Email" title="Copy my email address: omkarsatam.office@gmail.com">
-                    <svg class="icon-fill" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/>
-                    </svg>
-                    <svg class="icon-stroke" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                        <polyline points="22,6 12,13 2,6"></polyline>
-                    </svg>
-                </a>
-            </div>
-        </div>
-        <div class="hero-photo">
-            <img src="./assets/profilePic2.jpeg" alt="Omkar Satam profile photo" width="280" height="280">
+    <header class="site-nav">
+        <div class="site-nav-inner container">
+            <a class="brand" href="#top" aria-label="Omkar Satam, back to top">Omkar Satam</a>
+            <nav aria-label="Primary">
+                <ul class="nav-links">
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="mode-toggle" id="mode-toggle" type="button" aria-label="Toggle dark mode">
+                <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
         </div>
     </header>
 
-    <main class="container">
-        <section id="skills">
-            <div class="mainheadings">Skills</div>
-            <div class="card">
-                <div class="skill-group">
-                    <span class="skill-label">Languages</span>
-                    <div class="tags">
-                        <span class="tag">Java</span>
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">MySQL</span>
-                        <span class="tag">MongoDB</span>
-                        <span class="tag">HTML</span>
-                        <span class="tag">CSS</span>
-                    </div>
+    <main id="main">
+        <section class="hero container" id="top">
+            <div class="hero-content">
+                <h1>Omkar Satam</h1>
+                <p class="role">Full-Stack Developer</p>
+                <p class="bio">A software engineer with a passion for building things. Currently, looking for new opportunities.</p>
+                <div class="links">
+                    <a href="./assets/OmkarSatamResume.pdf" target="_blank" rel="noopener" aria-label="Resume" title="Resume">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M5.523 12.424q.21-.124.459-.238a8 8 0 0 1-.45.606c-.28.337-.498.516-.635.572l-.035.012a.3.3 0 0 1-.026-.044c-.056-.11-.054-.216.04-.36.106-.165.319-.354.647-.548m2.455-1.647q-.178.037-.356.078a21 21 0 0 0 .5-1.05 12 12 0 0 0 .51.858q-.326.048-.654.114m2.525.939a4 4 0 0 1-.435-.41q.344.007.612.054c.317.057.466.147.518.209a.1.1 0 0 1 .026.064.44.44 0 0 1-.06.2.3.3 0 0 1-.094.124.1.1 0 0 1-.069.015c-.09-.003-.258-.066-.498-.256M8.278 6.97c-.04.244-.108.524-.2.829a5 5 0 0 1-.089-.346c-.076-.353-.087-.63-.046-.822.038-.177.11-.248.196-.283a.5.5 0 0 1 .145-.04c.013.03.028.092.032.198q.008.183-.038.465z"/>
+                            <path fill-rule="evenodd" d="M4 0h5.293A1 1 0 0 1 10 .293L13.707 4a1 1 0 0 1 .293.707V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2m5.5 1.5v2a1 1 0 0 0 1 1h2zM4.165 13.668c.09.18.23.343.438.419.207.075.412.04.58-.03.318-.13.635-.436.926-.786.333-.401.683-.927 1.021-1.51a11.7 11.7 0 0 1 1.997-.406c.3.383.61.713.91.95.28.22.603.403.934.417a.86.86 0 0 0 .51-.138c.155-.101.27-.247.354-.416.09-.181.145-.37.138-.563a.84.84 0 0 0-.2-.518c-.226-.27-.596-.4-.96-.465a5.8 5.8 0 0 0-1.335-.05 11 11 0 0 1-.98-1.686c.25-.66.437-1.284.52-1.794.036-.218.055-.426.048-.614a1.24 1.24 0 0 0-.127-.538.7.7 0 0 0-.477-.365c-.202-.043-.41 0-.601.077-.377.15-.576.47-.651.823-.073.34-.04.736.046 1.136.088.406.238.848.43 1.295a20 20 0 0 1-1.062 2.227 7.7 7.7 0 0 0-1.482.645c-.37.22-.699.48-.897.787-.21.326-.275.714-.08 1.103"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/omkar-satam-957648360/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/spawn050" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+                        </svg>
+                    </a>
+                    <button type="button" class="email-copy" aria-label="Copy email address" title="Copy my email address: omkarsatam.office@gmail.com">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/>
+                        </svg>
+                    </button>
                 </div>
-                <div class="skill-group">
-                    <span class="skill-label">Frameworks</span>
-                    <div class="tags">
-                        <span class="tag">React</span>
-                        <span class="tag">Spring Boot</span>
-                        <span class="tag">Express</span>
-                        <span class="tag">Bootstrap</span>
-                        <span class="tag">Material UI</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <span class="skill-label">Others</span>
-                    <div class="tags">
-                        <span class="tag">Git</span>
-                        <span class="tag">Docker</span>
-                        <span class="tag">JWT</span>
-                        <span class="tag">AWS</span>
-                        <span class="tag">EC2</span>
-                        <span class="tag">S3</span>
-                        <span class="tag">Lambda</span>
-                        <span class="tag">Route53</span>
-                    </div>
-                </div>
+            </div>
+            <div class="hero-photo">
+                <img src="./assets/profilePic2.webp" alt="Omkar Satam profile photo" width="280" height="280" fetchpriority="high">
             </div>
         </section>
 
-        <section id="projects">
-            <div class="mainheadings">Projects</div>
-
-            <article class="card project" id="lwiggy">
-                <div class="project-header">
-                    <h3>Lwiggy</h3>
-                    <div class="project-links">
-                        <a id="live-link" href="http://lwiggy.duckdns.org" target="_blank" rel="noopener" data-live-url="http://lwiggy.duckdns.org">
-                            <svg class="live-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                <polyline points="15 3 21 3 21 9"></polyline>
-                                <line x1="10" y1="14" x2="21" y2="3"></line>
-                            </svg>
-                            <svg class="live-spinner" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
-                            </svg>
-                            <span class="live-label">Try it live</span>
-                        </a>
-                        <a href="https://github.com/spawn050/lwiggy" target="_blank" rel="noopener">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                            </svg>
-                            <span>Code</span>
-                        </a>
+        <div class="container">
+            <section id="skills" class="section">
+                <h2 class="section-title">Skills</h2>
+                <div class="card skills-card">
+                    <div class="skill-group">
+                        <h3 class="skill-label">Languages</h3>
+                        <ul class="tags">
+                            <li class="tag">Python</li>
+                            <li class="tag">Java</li>
+                            <li class="tag">JavaScript</li>
+                            <li class="tag">MySQL</li>
+                            <li class="tag">MongoDB</li>
+                            <li class="tag">HTML</li>
+                            <li class="tag">CSS</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3 class="skill-label">Frameworks</h3>
+                        <ul class="tags">
+                            <li class="tag">React</li>
+                            <li class="tag">Spring Boot</li>
+                            <li class="tag">Express</li>
+                            <li class="tag">Bootstrap</li>
+                            <li class="tag">Material UI</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3 class="skill-label">Others</h3>
+                        <ul class="tags">
+                            <li class="tag">Git</li>
+                            <li class="tag">Docker</li>
+                            <li class="tag">JWT</li>
+                            <li class="tag">AWS</li>
+                            <li class="tag">EC2</li>
+                            <li class="tag">S3</li>
+                            <li class="tag">Lambda</li>
+                            <li class="tag">Route53</li>
+                            <li class="tag">MCP</li>
+                            <li class="tag">Claude Code</li>
+                            <li class="tag">Spotify Web API</li>
+                            <li class="tag">pytest</li>
+                            <li class="tag">uv</li>
+                        </ul>
                     </div>
                 </div>
-                <p class="project-desc">A full-stack food delivery app with location-based restaurant discovery, cart management, order tracking, and JWT-secured user authentication.</p>
-                <div class="tags">
-                    <span class="tag">React</span>
-                    <span class="tag">Material UI</span>
-                    <span class="tag">Java</span>
-                    <span class="tag">Spring Boot</span>
-                    <span class="tag">MySQL</span>
-                    <span class="tag">Docker</span>
-                    <span class="tag">JWT</span>
-                </div>
-                <img class="project-media" src="./assets/lwiggy.gif" alt="Lwiggy food delivery app demo" loading="lazy">
-            </article>
+            </section>
 
-            <article class="card project">
-                <div class="project-header">
-                    <h3>Alien Hunt</h3>
-                    <div class="project-links">
-                        <a href="https://github.com/spawn050/alien-hunt" target="_blank" rel="noopener">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                            </svg>
-                            <span>Code</span>
-                        </a>
+            <section id="projects" class="section">
+                <h2 class="section-title">Projects</h2>
+
+                <article class="card project" id="spotify-dj">
+                    <div class="project-header">
+                        <h3>Spotify DJ</h3>
+                        <div class="project-links">
+                            <a href="https://github.com/spawn050/spotify-dj" target="_blank" rel="noopener">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                </svg>
+                                <span>Code</span>
+                            </a>
+                        </div>
                     </div>
-                </div>
-                <p class="project-desc">A fast-paced 2D game where you hunt aliens and survive incoming threats, focused on clean and fun gameplay.</p>
-                <div class="tags">
-                    <span class="tag">C++</span>
-                    <span class="tag">Raylib</span>
-                    <span class="tag">Makefile</span>
-                    <span class="tag">Git</span>
-                </div>
-                <img class="project-media" src="./assets/Alien_Hunt.gif" alt="Alien Hunt game demo" loading="lazy">
-            </article>
-        </section>
+                    <p class="project-desc">An MCP server that turns Claude Code into a Spotify DJ. Ask for music in plain English (&ldquo;Taylor Swift from 2015&rdquo;, &ldquo;more like The Script&rdquo;) and it blends sources by weight and keeps your Spotify queue topped up in the background.</p>
+                    <ul class="tags">
+                        <li class="tag">Python</li>
+                        <li class="tag">MCP</li>
+                        <li class="tag">Claude Code</li>
+                        <li class="tag">Spotify Web API</li>
+                        <li class="tag">asyncio</li>
+                        <li class="tag">pytest</li>
+                        <li class="tag">uv</li>
+                    </ul>
+                </article>
+
+                <article class="card project" id="lwiggy">
+                    <div class="project-header">
+                        <h3>Lwiggy</h3>
+                        <div class="project-links">
+                            <a id="live-link" href="http://lwiggy.duckdns.org" target="_blank" rel="noopener" data-live-url="http://lwiggy.duckdns.org">
+                                <svg class="live-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                                <svg class="live-spinner" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+                                </svg>
+                                <span class="live-label">Try it live</span>
+                            </a>
+                            <a href="https://github.com/spawn050/lwiggy" target="_blank" rel="noopener">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                </svg>
+                                <span>Code</span>
+                            </a>
+                        </div>
+                    </div>
+                    <p class="project-desc">A full-stack food delivery app with location-based restaurant discovery, cart management, order tracking, and JWT-secured user authentication.</p>
+                    <ul class="tags">
+                        <li class="tag">React</li>
+                        <li class="tag">Material UI</li>
+                        <li class="tag">Java</li>
+                        <li class="tag">Spring Boot</li>
+                        <li class="tag">MySQL</li>
+                        <li class="tag">Docker</li>
+                        <li class="tag">JWT</li>
+                    </ul>
+                    <button type="button" class="media-btn" aria-label="Expand Lwiggy demo video">
+                        <video class="project-media" muted loop playsinline preload="none"
+                               poster="./assets/lwiggy-poster.webp" width="1280" height="638"
+                               aria-label="Lwiggy food delivery app demo">
+                            <source src="./assets/lwiggy.webm" type="video/webm">
+                            <source src="./assets/lwiggy.mp4" type="video/mp4">
+                        </video>
+                    </button>
+                </article>
+
+                <article class="card project">
+                    <div class="project-header">
+                        <h3>Alien Hunt</h3>
+                        <div class="project-links">
+                            <a href="https://github.com/spawn050/alien-hunt" target="_blank" rel="noopener">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                </svg>
+                                <span>Code</span>
+                            </a>
+                        </div>
+                    </div>
+                    <p class="project-desc">A fast-paced 2D game where you hunt aliens and survive incoming threats, focused on clean and fun gameplay.</p>
+                    <ul class="tags">
+                        <li class="tag">C++</li>
+                        <li class="tag">Raylib</li>
+                        <li class="tag">Makefile</li>
+                        <li class="tag">Git</li>
+                    </ul>
+                    <button type="button" class="media-btn media-btn--tall" aria-label="Expand Alien Hunt demo video">
+                        <video class="project-media" muted loop playsinline preload="none"
+                               poster="./assets/Alien_Hunt-poster.webp" width="720" height="748"
+                               aria-label="Alien Hunt game demo">
+                            <source src="./assets/Alien_Hunt.webm" type="video/webm">
+                            <source src="./assets/Alien_Hunt.mp4" type="video/mp4">
+                        </video>
+                    </button>
+                </article>
+            </section>
+        </div>
     </main>
 
-    <footer class="container">
-        <p>Would love to work with you, so please <a href="https://www.linkedin.com/in/omkar-satam-957648360/" target="_blank">get in touch</a>!</p>
+    <footer class="site-footer container" id="contact">
+        <p>Would love to work with you, so please <a href="https://www.linkedin.com/in/omkar-satam-957648360/" target="_blank" rel="noopener">get in touch</a>!</p>
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project preview">
-        <img src="" alt="" id="lightbox-img">
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project preview" aria-hidden="true">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+        <video id="lightbox-video" muted loop playsinline></video>
     </div>
 
     <script src="themes.js"></script>
     <script src="theme-manager.js"></script>
+    <script src="variant-switcher.js"></script>
     <script src="index.js"></script>
 </body>
 </html>

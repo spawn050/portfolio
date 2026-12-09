@@ -1,11 +1,4 @@
 (function () {
-  const USE_FILL_ICONS = true; // Set to false for stroke icons, true for fill icons
-
-  const links = document.querySelector('.links');
-  if (links) {
-    links.classList.add(USE_FILL_ICONS ? 'show-fill' : 'show-stroke');
-  }
-
   // Email copy to clipboard
   const emailLink = document.querySelector('.email-copy');
   const toast = document.getElementById('toast');
@@ -50,42 +43,83 @@
     });
   }
 
-  // Lightbox for project GIFs
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
+  // Project demo videos: play only while on screen, and not at all if the user prefers reduced motion
   const projectMedia = document.querySelectorAll('.project-media');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function openLightbox(src, alt) {
-    if (!lightbox || !lightboxImg) return;
-    lightboxImg.src = src;
-    lightboxImg.alt = alt;
+  if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.play().catch(function () { /* autoplay blocked; poster stays */ });
+        } else {
+          entry.target.pause();
+        }
+      });
+    }, { threshold: 0.35 });
+    projectMedia.forEach(function (video) { observer.observe(video); });
+  }
+
+  // Lightbox for project demo videos
+  const lightbox = document.getElementById('lightbox');
+  const lightboxVideo = document.getElementById('lightbox-video');
+  const lightboxClose = document.getElementById('lightbox-close');
+  let lastTrigger = null;
+
+  function openLightbox(sourceVideo, trigger) {
+    if (!lightbox || !lightboxVideo) return;
+    lastTrigger = trigger || null;
+    lightboxVideo.src = sourceVideo.currentSrc || sourceVideo.querySelector('source').src;
+    lightboxVideo.poster = sourceVideo.poster;
+    lightboxVideo.setAttribute('aria-label', sourceVideo.getAttribute('aria-label') || '');
+    lightboxVideo.controls = reduceMotion.matches;
     lightbox.classList.add('show');
+    lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    if (!reduceMotion.matches) {
+      lightboxVideo.play().catch(function () { /* user can press controls */ });
+    }
+    if (lightboxClose) lightboxClose.focus();
   }
 
   function closeLightbox() {
     if (!lightbox) return;
     lightbox.classList.remove('show');
+    lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    lightboxVideo.pause();
+    lightboxVideo.removeAttribute('src');
+    lightboxVideo.load();
+    if (lastTrigger) lastTrigger.focus();
   }
 
-  projectMedia.forEach(function (img) {
-    img.addEventListener('click', function () {
-      openLightbox(img.src, img.alt);
+  document.querySelectorAll('.media-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const video = btn.querySelector('.project-media');
+      if (video) openLightbox(video, btn);
     });
   });
 
   if (lightbox) {
     lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox || e.target === lightboxImg) {
+      // Click on the backdrop, the video itself or the close button dismisses it
+      // (with reduced motion the video shows native controls, so clicking it must not close the lightbox)
+      const clickedVideo = e.target === lightboxVideo && !lightboxVideo.controls;
+      if (e.target === lightbox || clickedVideo || e.target === lightboxClose) {
         closeLightbox();
       }
     });
   }
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && lightbox && lightbox.classList.contains('show')) {
+    if (!lightbox || !lightbox.classList.contains('show')) return;
+    if (e.key === 'Escape') {
       closeLightbox();
+    } else if (e.key === 'Tab' && !lightboxVideo.controls) {
+      // Minimal focus trap: the close button is the only focusable control in the dialog
+      // (skipped when native video controls are shown, so keyboard users can reach them)
+      e.preventDefault();
+      if (lightboxClose) lightboxClose.focus();
     }
   });
 

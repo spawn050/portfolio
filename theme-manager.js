@@ -1,16 +1,32 @@
 /**
- * Theme Manager — handles light/dark mode toggle and persistence.
- * Theme definitions live in themes.js; claude theme is hardcoded as active.
+ * Theme Manager: handles the design variant (a / b / c) and the light/dark mode, with persistence.
+ * Colour tokens live in themes.js; fonts and other styling live in styles/variant-*.css.
+ *
+ * Variant is picked from ?variant=a|b|c, then localStorage, then the default 'a'.
+ * Exposes window.ThemeManager so variant-switcher.js can change the variant live.
  */
 (function () {
-  const html = document.documentElement;
-  const modeToggle = document.getElementById('mode-toggle');
+  var html = document.documentElement;
+  var modeToggle = document.getElementById('mode-toggle');
 
-  var currentTheme = 'claude';
+  var DEFAULT_VARIANT = 'a';
+  var currentVariant = DEFAULT_VARIANT;
   var currentMode = 'light';
 
+  function storageGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function storageSet(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* storage unavailable */ }
+  }
+
+  function findTheme(id) {
+    return window.THEMES.find(function (t) { return t.id === id; });
+  }
+
   function apply() {
-    var theme = window.THEMES.find(function (t) { return t.id === currentTheme; });
+    var theme = findTheme(currentVariant);
     if (!theme) return;
 
     var vars = theme[currentMode];
@@ -20,22 +36,43 @@
       html.style.setProperty(key, vars[key]);
     });
 
+    html.setAttribute('data-variant', currentVariant);
+    html.setAttribute('data-mode', currentMode);
+
+    var themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute('content', vars['--bg']);
+
     // Sync mode toggle icon state
     if (modeToggle) {
       modeToggle.classList.toggle('is-dark', currentMode === 'dark');
-      modeToggle.setAttribute('aria-label', currentMode === 'dark' ? 'Toggle light mode' : 'Toggle dark mode');
+      modeToggle.setAttribute('aria-label', currentMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     }
   }
 
   function toggleMode() {
     currentMode = currentMode === 'light' ? 'dark' : 'light';
     apply();
-    localStorage.setItem('mode', currentMode);
+    storageSet('mode', currentMode);
+  }
+
+  function setVariant(id) {
+    if (!findTheme(id)) return;
+    currentVariant = id;
+    apply();
+    storageSet('variant', id);
   }
 
   function init() {
-    var savedMode = localStorage.getItem('mode');
+    var fromQuery = new URLSearchParams(window.location.search).get('variant');
+    var fromStorage = storageGet('variant');
+    if (fromQuery && findTheme(fromQuery)) {
+      currentVariant = fromQuery;
+      storageSet('variant', fromQuery);
+    } else if (fromStorage && findTheme(fromStorage)) {
+      currentVariant = fromStorage;
+    }
 
+    var savedMode = storageGet('mode');
     if (savedMode === 'light' || savedMode === 'dark') {
       currentMode = savedMode;
     } else {
@@ -51,12 +88,17 @@
 
     // Listen for system changes only if user hasn't manually set a mode preference
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-      if (!localStorage.getItem('mode')) {
+      if (!storageGet('mode')) {
         currentMode = e.matches ? 'dark' : 'light';
         apply();
       }
     });
   }
+
+  window.ThemeManager = {
+    setVariant: setVariant,
+    getVariant: function () { return currentVariant; }
+  };
 
   init();
 })();

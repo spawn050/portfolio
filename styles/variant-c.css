@@ -1,0 +1,148 @@
+/* ========================================
+   Variant C: Bold / playful
+   Chunky borders, hard offset shadows, sticker-style headings, loud colour.
+   ======================================== */
+
+html[data-variant="c"] {
+  --font-body: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --h1-size: clamp(3rem, 1.5rem + 7vw, 6rem);
+  --h1-weight: 700;
+  --h1-tracking: -0.045em;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --border-width: 2.5px;
+}
+
+html[data-variant="c"] body {
+  font-size: 1.05rem;
+}
+
+html[data-variant="c"] .brand {
+  font-size: 1.15rem;
+}
+
+html[data-variant="c"] .nav-links a {
+  font-weight: 600;
+  color: var(--text);
+}
+
+html[data-variant="c"] .nav-links a:hover {
+  border-bottom-color: var(--accent);
+}
+
+/* Role becomes a highlighted marker pill */
+html[data-variant="c"] .role {
+  display: inline-block;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  padding: 0.15rem 1rem;
+  font-weight: 700;
+  rotate: -1.5deg; /* individual property so the entrance animation's transform doesn't override it */
+  margin-bottom: var(--space-md);
+}
+
+html[data-variant="c"] .bio {
+  color: var(--text);
+  opacity: 0.85;
+}
+
+/* Section titles: sticker labels */
+html[data-variant="c"] .section-title {
+  display: inline-block;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  padding: 0.3rem 1rem;
+  rotate: -1.5deg;
+  margin-bottom: var(--space-md);
+}
+
+/* Cards: chunky border + hard shadow that grows on hover */
+html[data-variant="c"] .card {
+  box-shadow: var(--shadow-md);
+}
+
+html[data-variant="c"] .card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Colourful tags that cycle through accent tints */
+html[data-variant="c"] .tag {
+  font-weight: 600;
+  color: var(--text);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--accent) 22%, var(--card-bg));
+}
+
+html[data-variant="c"] .tag:nth-child(3n + 2) {
+  background: color-mix(in srgb, #7C5CFF 24%, var(--card-bg));
+}
+
+html[data-variant="c"] .tag:nth-child(3n) {
+  background: color-mix(in srgb, #1FB36B 26%, var(--card-bg));
+}
+
+html[data-variant="c"] .skill-label {
+  color: var(--text);
+}
+
+html[data-variant="c"] .hero-photo img {
+  border: var(--border-width) solid var(--border);
+  box-shadow: var(--shadow-lg);
+  rotate: 2deg;
+  transition: rotate 0.25s ease, scale 0.25s ease;
+}
+
+html[data-variant="c"] .hero-photo img:hover {
+  rotate: 0deg;
+  scale: 1.02;
+}
+
+/* Buttons with hard shadows that "press" on hover */
+html[data-variant="c"] .links a,
+html[data-variant="c"] .links button,
+html[data-variant="c"] .project-links a,
+html[data-variant="c"] .mode-toggle {
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+
+html[data-variant="c"] .links a:hover,
+html[data-variant="c"] .links button:hover,
+html[data-variant="c"] .project-links a:not(.live-link--polling):not(.live-link--offline):hover {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--border);
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--border);
+}
+
+html[data-variant="c"] .mode-toggle:hover {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+html[data-variant="c"] .media-btn {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-variant="c"] .media-btn:hover {
+  border-color: var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+html[data-variant="c"] .site-footer {
+  border-top-width: var(--border-width);
+  color: var(--text);
+  font-weight: 500;
+}
