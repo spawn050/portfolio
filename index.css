@@ -529,7 +529,7 @@ footer a:hover {
   pointer-events: auto;
 }
 
-.lightbox img {
+.lightbox video {
   max-width: 90vw;
   max-height: 85vh;
   border-radius: var(--radius-sm);
@@ -538,7 +538,7 @@ footer a:hover {
   transition: transform 0.3s ease;
 }
 
-.lightbox.show img {
+.lightbox.show video {
   transform: scale(1);
 }
 

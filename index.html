@@ -159,7 +159,10 @@
                     <span class="tag">Docker</span>
                     <span class="tag">JWT</span>
                 </div>
-                <img class="project-media" src="./assets/lwiggy.gif" alt="Lwiggy food delivery app demo" loading="lazy">
+                <video class="project-media" autoplay muted loop playsinline poster="./assets/lwiggy-poster.webp" aria-label="Lwiggy food delivery app demo">
+                    <source src="./assets/lwiggy.webm" type="video/webm">
+                    <source src="./assets/lwiggy.mp4" type="video/mp4">
+                </video>
             </article>
 
             <article class="card project">
@@ -181,7 +184,10 @@
                     <span class="tag">Makefile</span>
                     <span class="tag">Git</span>
                 </div>
-                <img class="project-media" src="./assets/Alien_Hunt.gif" alt="Alien Hunt game demo" loading="lazy">
+                <video class="project-media" autoplay muted loop playsinline poster="./assets/Alien_Hunt-poster.webp" aria-label="Alien Hunt game demo">
+                    <source src="./assets/Alien_Hunt.webm" type="video/webm">
+                    <source src="./assets/Alien_Hunt.mp4" type="video/mp4">
+                </video>
             </article>
         </section>
     </main>
@@ -193,7 +199,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project preview">
-        <img src="" alt="" id="lightbox-img">
+        <video id="lightbox-video" muted loop playsinline></video>
     </div>
 
     <script src="themes.js"></script>
